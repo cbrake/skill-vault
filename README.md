@@ -39,6 +39,21 @@ It writes `catalog/inventory.csv` (one row per component) and
 `catalog/inventory.md` (counts by source and group). Rerun it after moving a
 submodule to see what changed.
 
+## Installing skills
+
+`scripts/vault-ui.py` opens a local page that lists every skill, agent, and
+command as a tree with checkboxes. Check the ones you want and select Apply:
+
+```sh
+./scripts/vault-ui.py                  # installs into ~/.claude
+./scripts/vault-ui.py --target DIR     # or into another .claude directory
+```
+
+Each install is a symlink into the vault, so updating a submodule updates the
+installed copy. Remove deletes only symlinks that point into the vault. Tags
+mark items whose name is already in use, items that share a name with another
+vault item, and skills that expect to run inside their plugin.
+
 ## Commands and skills
 
 Claude Code has merged custom commands into skills. A command
