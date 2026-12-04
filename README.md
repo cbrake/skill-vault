@@ -49,10 +49,22 @@ command as a tree with checkboxes. Check the ones you want and select Apply:
 ./scripts/vault-ui.py --target DIR     # or into another .claude directory
 ```
 
+There are three ways to install:
+
+- **Skills, agents, and commands** install on their own, without a prefix
+  (`/tdd`).
+- **Plugins** from the submodules install whole, with the plugin's prefix
+  (`/superpowers:brainstorming`).
+- **Bundles** are plugins you assemble from skills of any source. Select New
+  bundle, check its members, and save. Bundles live in `bundles/` and install
+  with their own prefix (`/picks:tdd`).
+
 Each install is a symlink into the vault, so updating a submodule updates the
-installed copy. Remove deletes only symlinks that point into the vault. Tags
-mark items whose name is already in use, items that share a name with another
-vault item, and skills that expect to run inside their plugin.
+installed copy. Plugins and bundles go in `~/.claude/skills`, where Claude Code
+loads a folder with a `.claude-plugin/plugin.json` as a plugin. Bundles copy
+agents and commands, because Claude Code does not follow a symlink to those
+files; the UI marks a bundle whose copies are out of date, and saving it again
+refreshes them. Remove deletes only symlinks that point into the vault.
 
 ## Commands and skills
 
