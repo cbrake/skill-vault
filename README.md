@@ -9,7 +9,7 @@ The `my-skills/` directory holds my own skill repositories:
 
 | Directory        | Source                                                              | Description                        |
 | ---------------- | ------------------------------------------------------------------- | ---------------------------------- |
-| `claude-plugins` | [cbrake/claude-plugins](https://github.com/cbrake/claude-plugins) | Claude Code plugins for development |
+| `skills`         | [cbrake/skills](https://github.com/cbrake/skills)                   | Claude Code plugins for development |
 
 ## Third-party skills
 

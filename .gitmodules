@@ -13,9 +13,9 @@
 [submodule "svelte-ai-tools"]
 	path = third-party/svelte-ai-tools
 	url = https://github.com/sveltejs/ai-tools
-[submodule "my-skills/claude-plugins"]
-	path = my-skills/claude-plugins
-	url = git@github.com:cbrake/claude-plugins.git
+[submodule "my-skills/skills"]
+	path = my-skills/skills
+	url = git@github.com:cbrake/skills.git
 [submodule "third-party/asb-skills"]
 	path = third-party/asb-skills
 	url = https://github.com/asmartbear/asb-skills
