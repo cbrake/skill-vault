@@ -21,7 +21,9 @@
 	url = https://github.com/asmartbear/asb-skills
 [submodule "third-party/human-feedback"]
 	path = third-party/human-feedback
-	url = https://github.com/jasonericsiegel/human-feedback
+	url = https://github.com/cbrake/human-feedback
+	branch = claude-plugin
 [submodule "third-party/deslop-writing"]
 	path = third-party/deslop-writing
-	url = https://github.com/jasonericsiegel/deslop-writing
+	url = https://github.com/cbrake/deslop-writing
+	branch = claude-plugin

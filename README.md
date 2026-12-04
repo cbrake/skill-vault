@@ -23,8 +23,8 @@ The `third-party/` directory holds these submodules:
 | `nwave`                | [nWave-ai/nWave](https://github.com/nWave-ai/nWave)                                        | Specialist roles and a delivery workflow from idea to working code   |
 | `svelte-ai-tools`      | [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools)                                  | Official Svelte MCP server and skills                                |
 | `asb-skills`           | [asmartbear/asb-skills](https://github.com/asmartbear/asb-skills)                          | A Smart Bear business strategy skills: ideal customer, interviews, positioning, pricing |
-| `human-feedback`       | [jasonericsiegel/human-feedback](https://github.com/jasonericsiegel/human-feedback)        | Review agent work on a local page with inline comments and reactions |
-| `deslop-writing`       | [jasonericsiegel/deslop-writing](https://github.com/jasonericsiegel/deslop-writing)        | Rewrite text in plain language without AI-sounding phrases           |
+| `human-feedback`       | [jasonericsiegel/human-feedback](https://github.com/jasonericsiegel/human-feedback)        | Review agent work on a local page with inline comments and reactions (fork adds a plugin manifest) |
+| `deslop-writing`       | [jasonericsiegel/deslop-writing](https://github.com/jasonericsiegel/deslop-writing)        | Rewrite text in plain language without AI-sounding phrases (fork adds a plugin manifest) |
 
 ## Inventory
 
