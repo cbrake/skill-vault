@@ -1,0 +1,18 @@
+[submodule "mattpocock-skills"]
+	path = third-party/mattpocock-skills
+	url = https://github.com/mattpocock/skills
+[submodule "superpowers"]
+	path = third-party/superpowers
+	url = https://github.com/obra/superpowers
+[submodule "compound-engineering"]
+	path = third-party/compound-engineering
+	url = https://github.com/EveryInc/compound-engineering-plugin
+[submodule "nwave"]
+	path = third-party/nwave
+	url = https://github.com/nWave-ai/nWave
+[submodule "svelte-ai-tools"]
+	path = third-party/svelte-ai-tools
+	url = https://github.com/sveltejs/ai-tools
+[submodule "my-skills/claude-plugins"]
+	path = my-skills/claude-plugins
+	url = git@github.com:cbrake/claude-plugins.git
