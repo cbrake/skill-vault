@@ -25,6 +25,7 @@ The `third-party/` directory holds these submodules:
 | `asb-skills`           | [asmartbear/asb-skills](https://github.com/asmartbear/asb-skills)                          | A Smart Bear business strategy skills: ideal customer, interviews, positioning, pricing |
 | `human-feedback`       | [jasonericsiegel/human-feedback](https://github.com/jasonericsiegel/human-feedback)        | Review agent work on a local page with inline comments and reactions (fork adds a plugin manifest) |
 | `deslop-writing`       | [jasonericsiegel/deslop-writing](https://github.com/jasonericsiegel/deslop-writing)        | Rewrite text in plain language without AI-sounding phrases (fork adds a plugin manifest) |
+| `jezweb-claude-skills` | [jezweb/claude-skills](https://github.com/jezweb/claude-skills)                            | Production workflow plugins: Cloudflare, Shopify, WordPress, frontend, design assets, writing, and dev tools |
 
 ## Inventory
 
@@ -41,12 +42,17 @@ submodule to see what changed.
 
 ## Installing skills
 
-`scripts/vault-ui.py` opens a local page that lists every skill, agent, and
-command as a tree with checkboxes. Check the ones you want and select Apply:
+`scripts/vault-ui.py` opens a window that lists every plugin, bundle, skill,
+agent, and command with a checkbox. The Plugins & bundles tab installs whole
+plugins and bundles, and the Skills tab installs single items. Check the ones
+you want and select Apply:
+
+![The Skill Vault window, showing the Plugins and Bundles tab with each plugin's description, item count, and installed status](docs/images/vault-ui.png)
 
 ```sh
 ./scripts/vault-ui.py                  # installs into ~/.claude
-./scripts/vault-ui.py --target DIR     # or into another .claude directory
+./scripts/vault-ui.py --browser        # opens a browser tab instead of a window
+./scripts/vault-ui.py --target DIR     # installs into another .claude directory
 ```
 
 There are three ways to install:

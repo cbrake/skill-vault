@@ -3,7 +3,7 @@
 Status: first draft, 2026-12-04. Distilled from the skill libraries in this
 vault. What did I miss?
 
-This vault holds five skill libraries written by people who have spent a lot of
+This vault holds skill libraries written by people who have spent a lot of
 time making coding agents do good work. Each one encodes a process: how to
 decide what to build, how to prove it works, and how to keep the next change
 easy. Reading them side by side, the same ideas show up again and again under
@@ -26,6 +26,9 @@ leaves out.
 | [nWave](../third-party/nwave/) | A full role-based delivery pipeline. Strong on acceptance tests, test quality, and independent verification. Very heavy. |
 | [doc-driven-development](../my-skills/skills/doc-driven-development/) | My own plugin. Docs first, one active plan file, one commit per unit of work. |
 | [svelte-ai-tools](../third-party/svelte-ai-tools/) | Framework-specific. A good example of pairing skills with a deterministic checker. |
+| [asb-skills](../third-party/asb-skills/) | Business strategy (customer, problem, positioning, pricing). Strong on adversarial questioning and on testing skills with simulated users. |
+| [human-feedback](../third-party/human-feedback/) | One skill that puts agent work on a local page for inline human review, round by round. |
+| [deslop-writing](../third-party/deslop-writing/) | One skill that rewrites prose plainly. Strong on bounded loops, deterministic fact checks, and a graded rubric. |
 
 Paths in "Sources" lines below are relative to each library's root.
 
@@ -46,10 +49,14 @@ questions.
   it would still need to know.
 - Writing the docs first is a practical way to align: the README describes the
   finished feature, and the plan is derived from the diff.
+- For a new product or a large feature, confirm who it is for and what problem
+  it solves before discussing features. An agent asked to stress-test the plan
+  can ask the hard questions a collaborator would avoid.
 
 Sources: mattpocock `skills/productivity/grilling`, superpowers
 `skills/brainstorming` (and `builder-check-prompt.md`), compound-engineering
-`CONCEPTS.md` (Scoping synthesis), doc-driven-development `README.md`.
+`CONCEPTS.md` (Scoping synthesis), doc-driven-development `README.md`,
+asb-skills `asb-problem` and `asb-rude-qa`.
 
 ### 2. Size the process to the work
 
@@ -90,10 +97,13 @@ tests, and framework checkers turn guesses into a loop that converges.
 - Run the relevant check after every edit and loop until it is clean.
 - Keep unit tests fast so the loop stays tight.
 - Treat a repo with no pre-commit hook or CI as a problem to fix first.
+- Give every loop a stop condition. Iterate to fix a failing check, never to
+  polish, and cap the number of passes.
 
 Sources: mattpocock `README.md` and `skills/engineering/implement`,
 svelte-ai-tools `tools/agents/svelte-file-editor.md` (autofixer loop), nWave
-`nWave/skills/nw-test-design-mandates` (test time budgets).
+`nWave/skills/nw-test-design-mandates` (test time budgets), deslop-writing
+`SKILL.md` (Critical rules) and `scripts/scan_tells.py`.
 
 ### 5. Evidence before claims
 
@@ -105,10 +115,13 @@ svelte-ai-tools `tools/agents/svelte-file-editor.md` (autofixer loop), nWave
 - A destructive step needs positive evidence that it is safe. A missing error
   is not evidence.
 - Verify a subagent's "success" against the diff.
+- When an agent rewrites something, check mechanically that what must not
+  change did not change: numbers, dates, links, paths, and code.
 
 Sources: superpowers `skills/verification-before-completion`, nWave
 `nWave/skills/nw-cross-cutting-invariants`, compound-engineering
-`CODING_STANDARDS.md` (Fail toward safety).
+`CODING_STANDARDS.md` (Fail toward safety), deslop-writing
+`scripts/check_facts.py`.
 
 ### 6. Review independently, with evidence
 
@@ -126,7 +139,8 @@ agents too, and it holds for several personas reasoning inside one context.
 
 Sources: superpowers `skills/subagent-driven-development/task-reviewer-prompt.md`,
 compound-engineering `skills/ce-code-review`, nWave `nWave/skills/nw-review`,
-doc-driven-development `skills/review`.
+doc-driven-development `skills/review`, deslop-writing `SKILL.md` (fresh-agent
+comparison).
 
 ### 7. Humans decide; agents inform
 
@@ -142,7 +156,22 @@ Sources: compound-engineering `CONCEPTS.md` (Session-settled decision, Offered
 work) and `skills/ce-commit`, nWave `nWave/skills/nw-human-collaboration`,
 doc-driven-development `skills/release`.
 
-### 8. Compound what you learn
+### 8. Make human review cheap
+
+The human is the slowest step in the loop, so make their review fast and
+complete.
+
+- Show a plan, report, or set of options as a readable page, and let the human
+  comment beside the words they mean.
+- Gather open questions into one review instead of scattering them across chat
+  messages.
+- Answer every note in the next round, and mark what changed.
+- Close the review with a short summary: what was done, the final file, and
+  the next steps.
+
+Sources: human-feedback `SKILL.md` and `references/done.md`.
+
+### 9. Compound what you learn
 
 Each unit of work should make the next one easier. When a mistake teaches
 something, store the lesson in the cheapest form that prevents a repeat.
@@ -165,7 +194,7 @@ Sources: compound-engineering `skills/ce-compound` and
 `skills/ce-compound/references/form.md`, `skills/ce-retro`; mattpocock
 `skills/engineering/retro`.
 
-### 9. Write instructions for agents with care
+### 10. Write instructions for agents with care
 
 Skills, CLAUDE.md, and agent briefs are code that runs on a model.
 
@@ -182,12 +211,22 @@ Skills, CLAUDE.md, and agent briefs are code that runs on a model.
 - Prefer a deterministic check over a written rule when the rule is mechanical.
 - Test a skill by running it, and change it only in response to an observed
   failure.
+- Exercise a skill with simulated users: a typical one, a terse one, an edge
+  case, one the skill should turn away, and a session that dies and resumes.
+  Run each in a subagent that sees only the skill file, and treat every gap it
+  reports as a finding.
+- Grade output against a written rubric, and test the wording of each rule
+  as a variant, not only the overall process.
+- Start a new skill from a known shape (interrogator, auditor, elicitor,
+  drafter, decision-forcer) rather than a blank page.
 
 Sources: mattpocock `skills/productivity/writing-for-agents`,
 compound-engineering `CONCEPTS.md`, superpowers `skills/writing-skills`,
-svelte-ai-tools `.agents/skills/writing-great-skills`.
+svelte-ai-tools `.agents/skills/writing-great-skills`, asb-skills
+`dev-skills/exercise-asb-skill` and `dev-skills/create-asb-skill/archetypes`,
+deslop-writing `references/quality-rubric.md`.
 
-### 10. Delegate with minimal context
+### 11. Delegate with minimal context
 
 - A subagent gets a written brief and file pointers, not the session history.
 - Pass large artifacts as files, not pasted text.
@@ -201,7 +240,7 @@ svelte-ai-tools `.agents/skills/writing-great-skills`.
 Sources: superpowers `skills/subagent-driven-development` and
 `skills/dispatching-parallel-agents`.
 
-### 11. Look up current docs
+### 12. Look up current docs
 
 Model knowledge lags real APIs. For fast-moving frameworks, check the current
 docs or a version-matched tool before relying on memory.
@@ -308,10 +347,13 @@ Sources: mattpocock `skills/engineering/domain-modeling`, `GLOSSARY-FORMAT.md`,
 - An error message says what failed, why, and how to fix it, and reports every
   problem in one pass.
 - Docs stay short. Technical detail belongs in git history.
+- Write in plain language: common words, active sentences, the point first.
+  Keep a technical term when a simpler word would change the claim.
 - Changelog entries describe the benefit to the user.
 
 Sources: nWave `nWave/skills/nw-code-craftsmanship`, doc-driven-development
-`skills/update-docs` and `FORMAT.md`.
+`skills/update-docs` and `FORMAT.md`, deslop-writing
+`references/plain-language-rules.md`.
 
 ## Where the sources disagree
 
@@ -321,6 +363,7 @@ Sources: nWave `nWave/skills/nw-code-craftsmanship`, doc-driven-development
 | Is refactoring part of the TDD loop? | superpowers and nWave keep it. mattpocock moves it to code review. |
 | Who writes the tests? | nWave separates the test author from the implementer. The others let one agent run red, green, and refactor. |
 | How many questions before building? | mattpocock sets no limit. superpowers asks one at a time behind a hard gate. compound-engineering challenges a bare assertion once and moves on. |
+| Where does the human answer? | Most libraries ask in chat, one question at a time. human-feedback moves three or more open questions onto one review page. |
 | How forceful should prompts be? | superpowers uses capitals and persuasion techniques deliberately. mattpocock, nWave, and svelte-ai-tools advise calm, positive wording. |
 | Superseded ADRs | mattpocock deletes them because git keeps history. Common practice marks them superseded. |
 | File paths in agent briefs | mattpocock avoids them because they go stale. Others cite `file:line` as evidence. Both fit: paths go in evidence, behavior goes in specs. |
@@ -340,8 +383,10 @@ cheap and catches the most.
   not cases" or "avoid prohibitions" and then do otherwise. Read them as
   sources of ideas rather than as finished standards.
 - **Always-loaded text is paid for on every session.** superpowers injects its
-  introductory skill at every session start. Install skills individually and
-  decide on purpose what loads automatically.
+  introductory skill at every session start, and every skill description is
+  loaded too; human-feedback's runs to over 200 words so that it
+  triggers broadly. Install skills individually and decide on purpose what
+  loads automatically.
 
 ## Next steps
 

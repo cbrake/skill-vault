@@ -27,3 +27,6 @@
 	path = third-party/deslop-writing
 	url = https://github.com/cbrake/deslop-writing
 	branch = claude-plugin
+[submodule "third-party/jezweb-claude-skills"]
+	path = third-party/jezweb-claude-skills
+	url = https://github.com/jezweb/claude-skills
