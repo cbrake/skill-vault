@@ -16,3 +16,12 @@
 [submodule "my-skills/claude-plugins"]
 	path = my-skills/claude-plugins
 	url = git@github.com:cbrake/claude-plugins.git
+[submodule "third-party/asb-skills"]
+	path = third-party/asb-skills
+	url = https://github.com/asmartbear/asb-skills
+[submodule "third-party/human-feedback"]
+	path = third-party/human-feedback
+	url = https://github.com/jasonericsiegel/human-feedback
+[submodule "third-party/deslop-writing"]
+	path = third-party/deslop-writing
+	url = https://github.com/jasonericsiegel/deslop-writing

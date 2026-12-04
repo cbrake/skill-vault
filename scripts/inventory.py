@@ -160,7 +160,8 @@ def describe(source: str, kind: str, path: Path, repo: Path) -> Component:
 
     if kind == "skill":
         skill_dir = path.parent
-        group = str(skill_dir.parent.relative_to(repo))
+        # A repo that is itself one skill keeps SKILL.md at its root.
+        group = "." if skill_dir == repo else str(skill_dir.parent.relative_to(repo))
         default_name = skill_dir.name
         support = sum(1 for p in skill_dir.rglob("*") if p.is_file() and p != path)
     else:
